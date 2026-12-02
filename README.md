@@ -8,9 +8,11 @@ Pilvipohjainen web-sovellus suomeksi ja englanniksi, joka tehostaa ja automatiso
 *Huom: Sovellus pyörii Renderin ilmaistilassa, joten ensimmäinen lataus voi kestää noin 10-30 sekuntia palvelimen herätessä lepotilasta.
 
 Ratkaistu ongelma ja käyttötarkoitus:
+
 Yritysten tietojen (esim. yhteystiedot, osoitteet, statusmuutokset) päivittäminen eri järjestelmiin on usein manuaalista ja virhealtista. Tämä alusta tarjoaa keskitetyn käyttöliittymän ja käsittelylogiikan tietojen syöttämiseen, validointiin ja muuntamiseen eri tiedostomuotojen (CSV/JSON) välillä.
 
 Tekninen toteutus (Zero-Dependency Architecture):
+
 Sovellus on toteutettu tietoisesti **ilman ulkoisia sovelluskehyksiä tai kirjastoja** (zero third-party dependencies). Tämä takaa maksimaalisen suorituskyvyn, helpon ylläpidettävyyden sekä syvällisen hallinnan HTTP-pyyntöjen ja tietoturvan (kuten syötteiden suodatuksen) osalta.
 
 * **Backend & Palvelin:** Python (`http.server`, `urllib`) – Räätälöity HTTP-palvelin ja reititys.
@@ -22,7 +24,9 @@ Sovellus on toteutettu tietoisesti **ilman ulkoisia sovelluskehyksiä tai kirjas
 
 
 
+
 Jatkokehitys (Roadmap to full App)
+
 Sovellus toimii tällä hetkellä toimivana MVP-versiona (Minimum Viable Product) pilvessä. Seuraavat kehitysaskeleet on jo suunniteltu:
 
 1. **AI-agentti rajapintojen välille:** Tekoälypohjaisen integraatiokerroksen rakentaminen, joka lukee vapaamuotoisia muutospyyntöjä ja välittää validoidun datan automaattisesti kohdejärjestelmien API-rajapintoihin.
