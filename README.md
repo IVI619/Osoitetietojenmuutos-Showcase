@@ -38,7 +38,8 @@ Sovellus toimii tällä hetkellä toimivana MVP-versiona (Minimum Viable Product
 
 
 
-**Lähdekoodi
-Sovelluksen varsinainen lähdekoodi on yksityisessä repositoriossa jatkokehityksen ja tietoturvan vuoksi.**
+**Lähdekoodi**
+
+Sovelluksen varsinainen lähdekoodi on yksityisessä repositoriossa jatkokehityksen ja tietoturvan vuoksi.
 
 -Vili
