@@ -16,20 +16,18 @@ Suunnitelman linkit ovat kolmen tahon ohjesivuja. Ne on määritelty vakiossa LI
 
 Ratkaistu ongelma ja käyttötarkoitus:
 
-Yritysten tietojen (esim. yhteystiedot, osoitteet, statusmuutokset) päivittäminen eri järjestelmiin on usein manuaalista ja virhealtista. Tämä alusta tarjoaa keskitetyn käyttöliittymän ja käsittelylogiikan tietojen syöttämiseen, validointiin ja muuntamiseen eri tiedostomuotojen (CSV/JSON) välillä.
+Yritysten tietojen (esim. yhteystiedot, osoitteet, statusmuutokset) päivittäminen eri järjestelmiin on usein manuaalista ja virhealtista. Tämä alusta tarjoaa yhden käyttöliittymän ja palvelimella olevan käsittelylogiikan yrityksen osoitetietojen syöttämiseen, tarkistamiseen ja toimintasuunnitelman laatimiseen. CSV-tiedostoa voi tuoda kumppanitietoja varten. Selain ja palvelin vaihtavat tiedot JSONina. Ohjelma ei ole yleinen tiedostomuotojen muunnin eikä se lähetä ilmoitusta viranomaisille.
 
 Tekninen toteutus (Zero-Dependency Architecture):
 
-Sovellus on toteutettu tietoisesti **ilman ulkoisia sovelluskehyksiä tai kirjastoja** (zero third-party dependencies). Tämä takaa maksimaalisen suorituskyvyn, helpon ylläpidettävyyden sekä syvällisen hallinnan HTTP-pyyntöjen ja tietoturvan (kuten syötteiden suodatuksen) osalta.
+Sovellus on toteutettu ilman ulkoisia sovelluskehyksiä ja kolmannen osapuolen kirjastoja. Palvelin käyttää vain Pythonin standardikirjastoa, selain tavallista HTML:ää, CSS:ää ja JavaScriptiä. Näin riippuvuuksia ei ole ja HTTP-käsittely sekä syötteiden tarkistus ovat omassa koodissa. Ratkaisu on tarkoitettu pieneen palveluun, ei suorituskyvyn tai tietoturvan maksimointiin.
 
 
-* **Backend & Palvelin:** Python (`http.server`, `urllib`) – Räätälöity HTTP-palvelin ja reititys.
-* **Liiketoimintalogiikka:** Modulaarinen rakenne (`logic.py`), joka erottaa käyttöliittymän ja tiedonkäsittelyn toisistaan.
-* **Tiedonkäsittely ja validointi:** `json`, `csv`, `re` (säännölliset lausekkeet datan tarkistukseen), `io`, `pathlib`.
-* **Tietoturva & UI-renderöinti:** `html` (XSS-haavoittuvuuksien estäminen syötteitä käsiteltäessä).
-* **Pilviympäristö (Deployment):** Render Cloud.
-
-
+* **Backend ja palvelin.** Pythonin http.server on oma pieni HTTP-palvelin ja reititys. urllib hakee YTJ:n avointa dataa ja purkaa osoitteita. Kumpikin on standardikirjastoa.
+* **Liiketoimintalogiikka.** logic.py erottaa käyttöliittymän ja tiedonkäsittelyn: selain lähettää pyynnön, palvelin tarkistaa tiedot ja palauttaa suunnitelman.
+* **Tiedonkäsittely ja validointi.** json on selaimen ja palvelimen viesti, csv lukee tuotavan listan, re tarkistaa esimerkiksi Y-tunnuksen, io käsittelee CSV-tekstiä muistissa. pathlib on palvelimen tiedostopolkuja, ei validointia.
+* **Tietoturva ja käyttöliittymän teksti.** html.escape estää käyttäjän syötteen päätymisen sivulle sellaisenaan, kun suunnitelman HTML kootaan. Se on yksi suojaus, ei koko tietoturva.
+* **Pilviympäristö (Deployment):** Render Cloud. Sama koodi toimii myös paikallisesti.
 
 
 
