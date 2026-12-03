@@ -4,6 +4,13 @@ Yritystietojen hallinta- ja päivitysalusta
 
 Pilvipohjainen web-sovellus suomeksi ja englanniksi, joka tehostaa ja automatisoi yritysten perustietojen muutosten hallintaa. Sovellus on rakennettu kevyellä ja riippumattomalla arkkitehtuurilla hyödyntäen puhtaasti Pythonin omia vakiokirjastoja.
 
+Ohjelma kokoaa tarkistuslistan ja kopioitavan tekstin yrityksen osoitteenmuutosta varten. Käyttäjä vie ilmoituksen itse vastaanottajan palveluun.
+
+Yrityshaku lukee PRH:n avointa YTJ-dataa palvelimen kautta osoitteesta, joka on vakiona YTJ_API. Haku ei päivitä rekisteriä.
+
+Suunnitelman linkit ovat kolmen tahon ohjesivuja. Ne on määritelty vakiossa LINKS. Yksi klikkaus avaa yhden välilehden. Pankki, vakuutus ja kumppanit eivät saa linkkiä, eikä heille lähde viestiä.
+
+
 **Live-demo:** Avaa sovellus Renderissä [https://yritystenosoitteenvaihtopohja.onrender.com]
 *Huom: Sovellus pyörii Renderin ilmaistilassa, joten ensimmäinen lataus voi kestää noin 10-30 sekuntia palvelimen herätessä lepotilasta.
 
@@ -14,6 +21,7 @@ Yritysten tietojen (esim. yhteystiedot, osoitteet, statusmuutokset) päivittämi
 Tekninen toteutus (Zero-Dependency Architecture):
 
 Sovellus on toteutettu tietoisesti **ilman ulkoisia sovelluskehyksiä tai kirjastoja** (zero third-party dependencies). Tämä takaa maksimaalisen suorituskyvyn, helpon ylläpidettävyyden sekä syvällisen hallinnan HTTP-pyyntöjen ja tietoturvan (kuten syötteiden suodatuksen) osalta.
+
 
 * **Backend & Palvelin:** Python (`http.server`, `urllib`) – Räätälöity HTTP-palvelin ja reititys.
 * **Liiketoimintalogiikka:** Modulaarinen rakenne (`logic.py`), joka erottaa käyttöliittymän ja tiedonkäsittelyn toisistaan.
