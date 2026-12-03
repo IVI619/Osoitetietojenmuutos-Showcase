@@ -10,6 +10,9 @@ Yrityshaku lukee PRH:n avointa YTJ-dataa palvelimen kautta osoitteesta, joka on 
 
 Suunnitelman linkit ovat kolmen tahon ohjesivuja. Ne on määritelty vakiossa LINKS. Yksi klikkaus avaa yhden välilehden. Pankki, vakuutus ja kumppanit eivät saa linkkiä, eikä heille lähde viestiä.
 
+Mahdollisuus myös ladata päivitetyistä tiedoista yhteenveto-tiedosto. Tietoturvan kannalta lataus on hyvä tähän vaiheeseen. Yhteenveto syntyy juuri laaditusta suunnitelmasta ja jää vain käyttäjän laitteelle. Palvelin ei tallenna tiedostoa. Python-koodi ei näy selaimessa, ja sivulle tuleva teksti merkitään niin, ettei syöte muutu sivun koodiksi.
+
+Tiedosto itsessään sisältää yrityksen tiedot: nimen, Y-tunnuksen, osoitteet ja yhteystiedot. Jos käyttäjä lähettää sen eteenpäin, hän päättää kenelle se menee. Sovellus ei suojaa sitä sähköpostia tai viestiä. Julkisella testisivulla samat tiedot kulkevat jo palvelimelle suunnitelmaa tehtäessä, mutta niitä ei jätetä talteen.
 
 **Live-demo:** Avaa sovellus Renderissä [https://yritystenosoitteenvaihtopohja.onrender.com]
 *Huom: Sovellus pyörii Renderin ilmaistilassa, joten ensimmäinen lataus voi kestää noin 10-30 sekuntia palvelimen herätessä lepotilasta.
